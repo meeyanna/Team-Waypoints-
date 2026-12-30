@@ -17,9 +17,6 @@ final class Waypoints {
 
     record Waypoint(String player, int x, int y, int z, long created) {}
 
-    /** A /tl from further away than this (on X and Z) is ignored. */
-    private static final int MAX_RANGE = 1000;
-
     private static final Map<String, Waypoint> ACTIVE = new LinkedHashMap<>();
     private static ClientLevel level;
 
@@ -39,7 +36,8 @@ final class Waypoints {
         String team = TeamWaypointsClient.config.teamName.trim();
         if (!team.isEmpty() && !team.equalsIgnoreCase(tl.team())) return;
         double away = Math.hypot(tl.x() + 0.5 - client.player.getX(), tl.z() + 0.5 - client.player.getZ());
-        if (away > MAX_RANGE) return;
+        int range = TeamWaypointsClient.config.rangeBlocks;
+        if (range > 0 && away > range) return;
         add(tl.player(), tl.x(), tl.y(), tl.z());
     }
 

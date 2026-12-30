@@ -17,7 +17,7 @@
 
 | | |
 | --- | --- |
-| **Automatic waypoints** | Made from a teammate's `/tl` in team chat, within 1000 blocks |
+| **Automatic waypoints** | Made from a teammate's `/tl` in team chat, within your chosen range |
 | **Visible anywhere** | Shows through walls and at any distance |
 | **Customizable** | Style, shape, color, size, opacity, text and sound |
 | **Self-cleaning** | Removed after a set time, or when you arrive |
@@ -33,7 +33,7 @@ You can change both under Options > Controls > Key Binds.
 
 ## Good to know
 - Your own `/tl` is ignored.
-- A waypoint is only made if your teammate is within 1000 blocks of you, measured on X and Z. A `/tl` from further away is ignored.
+- A waypoint is only made if your teammate is within range, measured on X and Z. The default is 1000 blocks, and you can change it in settings. A `/tl` from further away is ignored.
 - A new `/tl` from the same teammate moves their waypoint.
 - By default, waypoints go away after 5 minutes or when you get within 5 blocks. They also clear when you change world or disconnect.
 - Shards are not checked, because the game doesn't show which shard a teammate is on.

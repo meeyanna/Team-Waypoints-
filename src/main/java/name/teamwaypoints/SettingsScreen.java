@@ -37,7 +37,10 @@ final class SettingsScreen extends Screen {
         option(right, top + GAP * 5, () -> "Remove within: " + (c.arriveBlocks == 0 ? "Off" : c.arriveBlocks + " blocks"),
                 () -> c.arriveBlocks = next(c.arriveBlocks, 0, 3, 5, 10, 20));
 
-        EditBox team = new EditBox(font, right, top + GAP * 6 + 4, W, H, Component.literal("Team name"));
+        option(left, top + GAP * 6, () -> "Range: " + (c.rangeBlocks == 0 ? "No limit" : c.rangeBlocks + " blocks"),
+                () -> c.rangeBlocks = next(c.rangeBlocks, 0, 100, 250, 500, 1000, 2000, 5000, 10000));
+
+        EditBox team = new EditBox(font, right, top + GAP * 7 + 4, W, H, Component.literal("Team name"));
         team.setMaxLength(48);
         team.setValue(c.teamName);
         team.setResponder(v -> c.teamName = v);
@@ -49,9 +52,9 @@ final class SettingsScreen extends Screen {
             Waypoints.add("Test", (int) Math.floor(minecraft.player.getX() + look.x * 30),
                     (int) Math.floor(minecraft.player.getY()), (int) Math.floor(minecraft.player.getZ() + look.z * 30));
             onClose();
-        }).bounds(left, top + GAP * 7 + 8, W, H).build());
+        }).bounds(left, top + GAP * 8 + 8, W, H).build());
         addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose())
-                .bounds(right, top + GAP * 7 + 8, W, H).build());
+                .bounds(right, top + GAP * 8 + 8, W, H).build());
     }
 
     private void option(int x, int y, Supplier<String> label, Runnable change) {
@@ -93,7 +96,7 @@ final class SettingsScreen extends Screen {
         int argb = (Math.round(c.opacityPercent * 2.55f) << 24) | Config.COLORS[c.color];
         int size = Math.max(3, Math.round(5 * c.sizePercent / 100f));
         WaypointHud.icon(g, c.shape, width / 2 - font.width(title) / 2 - 16, 14, size, argb);
-        g.drawString(font, "Only this team (optional):", width / 2 - W - 3, 26 + GAP * 6 + 10, 0xFFA0A0A0, true);
+        g.drawString(font, "Only this team (optional):", width / 2 - W - 3, 26 + GAP * 7 + 10, 0xFFA0A0A0, true);
     }
 
     @Override

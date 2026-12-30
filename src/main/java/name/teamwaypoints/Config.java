@@ -29,6 +29,7 @@ final class Config {
     int volumePercent = 60;
     int expireMinutes = 5;   // 0 = never
     int arriveBlocks = 5;    // 0 = never
+    int rangeBlocks = 1000;  // ignore a /tl further away than this; 0 = no limit
     String teamName = "";    // empty = accept any team
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
