@@ -13,17 +13,18 @@ final class Config {
     enum Style { BOTH, ICON, BEAM }
     enum Shape { DIAMOND, SQUARE, CIRCLE }
 
-    static final String[] COLOR_NAMES = {"Green", "Aqua", "Blue", "Purple", "Pink", "Red", "Orange", "Yellow", "White"};
+    /** Quick picks in settings, also used for "color per teammate". */
     static final int[] COLORS = {0x3FBF6F, 0x3FD0D0, 0x4A8CF0, 0x9B6BF2, 0xF27BC0, 0xE8504A, 0xF29A38, 0xF2D33C, 0xF0F0F0};
 
     Style style = Style.BOTH;
     Shape shape = Shape.DIAMOND;
-    int color = 0;
+    int colorRgb = 0x3FBF6F;
     boolean colorPerTeammate = false;
     int sizePercent = 100;
     int opacityPercent = 90;
     boolean showName = true;
     boolean showDistance = true;
+    boolean showHeight = true;   // the Y level
     boolean showCoords = false;
     boolean sound = true;
     int volumePercent = 60;
@@ -54,7 +55,7 @@ final class Config {
         if (style == null) style = Style.BOTH;
         if (shape == null) shape = Shape.DIAMOND;
         if (teamName == null) teamName = "";
-        color = Math.floorMod(color, COLORS.length);
+        colorRgb &= 0xFFFFFF;
         return this;
     }
 
@@ -67,6 +68,7 @@ final class Config {
     }
 
     int colorFor(String player) {
-        return COLORS[colorPerTeammate ? Math.floorMod(player.toLowerCase(java.util.Locale.ROOT).hashCode(), COLORS.length) : color];
+        if (!colorPerTeammate) return colorRgb;
+        return COLORS[Math.floorMod(player.toLowerCase(java.util.Locale.ROOT).hashCode(), COLORS.length)];
     }
 }

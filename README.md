@@ -19,7 +19,7 @@
 | --- | --- |
 | **Automatic waypoints** | Made from a teammate's `/tl` in team chat, within your chosen range |
 | **Visible anywhere** | Shows through walls and at any distance |
-| **Customizable** | Style, shape, color, size, opacity, text and sound |
+| **Customizable** | Style, shape, size, opacity, sound and a full color picker, with a live preview |
 | **Self-cleaning** | Removed after a set time, or when you arrive |
 
 ## Keys
@@ -32,6 +32,7 @@
 You can change both under Options > Controls > Key Binds.
 
 ## Good to know
+- Each waypoint shows the teammate's name, how many meters away they are and their Y level.
 - Your own `/tl` is ignored.
 - A waypoint is only made if your teammate is within range, measured on X and Z. The default is 1000 blocks, and you can change it in settings. A `/tl` from further away is ignored.
 - A new `/tl` from the same teammate moves their waypoint.

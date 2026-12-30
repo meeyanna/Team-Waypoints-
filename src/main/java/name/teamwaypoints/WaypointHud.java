@@ -33,23 +33,30 @@ final class WaypointHud {
         for (Waypoints.Waypoint w : list) {
             double dx = w.x() + 0.5 - eye.x, dy = w.y() + 1.0 - eye.y, dz = w.z() + 0.5 - eye.z;
             int rgb = c.colorFor(w.player());
-            int argb = (Math.round(c.opacityPercent * 2.55f) << 24) | rgb;
+            int argb = argb(c, rgb);
 
             if (c.style != Config.Style.ICON) {
                 double[] line = Projection.line(toCamera(inverse, dx, dy - 1.0, dz), toCamera(inverse, dx, dy + 256, dz),
                         width, height, fov);
-                if (line != null) beam(g, line, Math.max(1, Math.round(3 * c.sizePercent / 100f)), argb);
+                if (line != null) beam(g, line, beamWidth(c), argb);
             }
 
             double[] p = toCamera(inverse, dx, dy, dz);
-            int size = Math.max(3, Math.round(5 * c.sizePercent / 100f));
+            int size = iconSize(c);
             Projection.Point at = Projection.project(p[0], p[1], p[2], width, height, fov, size + 14);
             int x = (int) Math.round(at.x()), y = (int) Math.round(at.y());
             // the beam alone would vanish when off screen, so the icon still points the way
             if (c.style != Config.Style.BEAM || !at.onScreen()) icon(g, c.shape, x, y, size, argb);
-            labels(g, client.font, c, w, (int) Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz)), x, y + size + 3, width, argb);
+            int distance = (int) Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz));
+            labels(g, client.font, c, w, distance, x, y + size + 3, width, argb);
         }
     }
+
+    static int iconSize(Config c) { return Math.max(3, Math.round(5 * c.sizePercent / 100f)); }
+
+    static int beamWidth(Config c) { return Math.max(1, Math.round(3 * c.sizePercent / 100f)); }
+
+    static int argb(Config c, int rgb) { return (Math.round(c.opacityPercent * 2.55f) << 24) | rgb; }
 
     private static double[] toCamera(Quaternionf inverse, double x, double y, double z) {
         Vector3f v = inverse.transform(new Vector3f((float) x, (float) y, (float) z));
@@ -81,11 +88,13 @@ final class WaypointHud {
         g.pose().popMatrix();
     }
 
-    private static void labels(GuiGraphics g, Font font, Config c, Waypoints.Waypoint w, int distance,
+    static void labels(GuiGraphics g, Font font, Config c, Waypoints.Waypoint w, int distance,
                                int x, int y, int width, int argb) {
         List<String> lines = new ArrayList<>();
         if (c.showName) lines.add(w.player());
-        if (c.showDistance) lines.add(distance + "m");
+        String where = c.showDistance ? distance + "m" : "";
+        if (c.showHeight) where += (where.isEmpty() ? "" : "  ") + "Y " + w.y();
+        if (!where.isEmpty()) lines.add(where);
         if (c.showCoords) lines.add(w.x() + ", " + w.y() + ", " + w.z());
         if (lines.isEmpty()) return;
         // keep text inside the screen when the marker is at an edge
